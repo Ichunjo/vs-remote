@@ -142,7 +142,7 @@ class StreamRedirector(io.TextIOBase):
     def fileno(self) -> int:
         fileno_fn = getattr(self._target, "fileno", None)
         if fileno_fn is not None:
-            return int(fileno_fn())
+            return fileno_fn()
         raise io.UnsupportedOperation("Underlying stream has no fileno")
 
     @override
